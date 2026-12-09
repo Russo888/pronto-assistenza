@@ -1,4 +1,4 @@
-"""Scene complete, adattate al riquadro senza dipendenze aggiuntive a runtime."""
+"""Scene complete, adattate al riquadro mantenendo sempre le proporzioni originali."""
 from collections import OrderedDict
 import json
 import math
@@ -27,21 +27,22 @@ class SceneImages:
         width, height = max(1, width), max(1, height)
         if source.width() <= width and source.height() <= height:
             return source
-        candidates = [v for v in self.variants.get(name, [])
-                      if v["width"] <= width and v["height"] <= height]
+        candidates = [
+            v for v in self.variants.get(name, [])
+            if v["width"] <= width and v["height"] <= height
+        ]
         if candidates:
             variant = max(candidates, key=lambda v: v["width"])
             key = variant["file"]
             make = lambda: tk.PhotoImage(master=self.master, file=str(self.asset_dir / "scenes" / key))
         else:
-            # Anche i riquadri molto piccoli conservano tutti i bordi dell'originale.
             factor = math.ceil(max(source.width() / width, source.height() / height))
             key = (name, factor)
             make = lambda: source.subsample(factor)
         if key not in self.cache:
             self.cache[key] = make()
         self.cache.move_to_end(key)
-        while len(self.cache) > 8:
+        while len(self.cache) > 18:
             self.cache.popitem(last=False)
         return self.cache[key]
 

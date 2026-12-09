@@ -400,5 +400,72 @@
       "width": 512,
       "height": 512
     }
+  ],
+  "matteo": [
+    {
+      "file": "matteo-64.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "matteo-80.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "file": "matteo-96.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "matteo-112.png",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "file": "matteo-128.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "matteo-144.png",
+      "width": 144,
+      "height": 144
+    },
+    {
+      "file": "matteo-160.png",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "file": "matteo-192.png",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "file": "matteo-224.png",
+      "width": 224,
+      "height": 224
+    },
+    {
+      "file": "matteo-256.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "matteo-320.png",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "file": "matteo-384.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "file": "matteo-512.png",
+      "width": 512,
+      "height": 512
+    }
   ]
 }

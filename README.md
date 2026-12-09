@@ -2,13 +2,13 @@
 
 **Una chiamata. Un problema da capire.**
 
-Un serious game in italiano sulla cybersecurity: vesti i panni del tecnico informatico di fiducia di Borgoluce e aiuta quattro clienti a risolvere problemi sempre più complessi. Ascolta le testimonianze, confronta email e registri, scegli come intervenire e scopri il ragionamento dietro ogni decisione.
+Un serious game investigativo in italiano sulla cybersecurity: vesti i panni del tecnico informatico di fiducia di Borgoluce e aiuta **cinque clienti** a risolvere problemi reali sempre più articolati. Ascolta le chiamate, esamina email, URL e log di sistema nel fascicolo affiancato, individua le anomalie e scopri il ragionamento dietro ogni decisione.
 
-Il gioco è un'applicazione desktop realizzata con **Python e Tkinter**. Si avvia da riga di comando e apre una finestra grafica; funziona completamente **offline**, senza account o servizi esterni.
+Il gioco è un'applicazione desktop realizzata con **Python e Tkinter**. Si avvia da riga di comando, supporta schermi ad alta densità (High-DPI) e funziona completamente **offline**, senza librerie esterne da installare per giocare, senza account e senza contattare servizi reali.
 
-![La casa di Rosa, una delle quattro ambientazioni del gioco](pronto-assistenza/assets/scenes/home-960.png)
+![La casa di Rosa, una delle cinque ambientazioni del gioco](pronto-assistenza/assets/scenes/home-960.png)
 
-*La casa di Rosa: un'ambientazione originale in stile cartoon, con Castel del Monte sullo sfondo.*
+*La casa di Rosa: una delle cinque ambientazioni originali in stile cartoon europeo, con Castel del Monte sullo sfondo.*
 
 ## Avvio rapido
 
@@ -22,85 +22,87 @@ python pronto-assistenza/main.py
 
 Su Windows puoi anche aprire **`pronto-assistenza/avvia.cmd`**, oppure usare `py` al posto di `python`. Il programma conserva i progressi nella cartella del gioco, indipendentemente da dove viene avviato.
 
-Su macOS e Linux usa `python3`; se Tkinter non è presente, installa il componente Tcl/Tk previsto dalla tua distribuzione di Python. Puoi controllarne la disponibilità con `python -m tkinter`.
+Su macOS e Linux usa `python3`; se Tkinter non è presente, installa il componente Tcl/Tk previsto dalla tua distribuzione di Python (`python3-tk`). Puoi controllarne la disponibilità con `python -m tkinter`.
 
-Non usi Git? Dalla pagina della repository scegli **Code → Download ZIP**, estrai la cartella e avvia il gioco con le stesse istruzioni.
+## Palco a tutto schermo e gameplay
 
-## Come si gioca
+L'interfaccia mette al centro l'immersione visiva dell'avventura grafica, mantenendo comandi e documenti ordinati e immediati:
 
-1. **Ascolta il cliente.** Il personaggio che sta parlando compare davanti all'ambiente, con il dialogo in una nuvoletta. Le battute più lunghe proseguono con un pulsante.
-2. **Apri il fascicolo.** Consulta messaggi, testimonianze e registri. Le prove necessarie devono essere lette prima di rispondere.
-3. **Prendi una decisione.** Le scelte sono sotto la scena, su due colonne, senza scorrimento. Alcuni passaggi richiedono un codice fittizio, una selezione multipla o una cronologia ordinata.
-4. **Leggi la spiegazione.** Marta, la collega, commenta il ragionamento e offre indizi. Puoi correggere gli errori e consultare le lezioni nel taccuino.
+1. **Scenario quasi a tutto schermo con personaggi e fumetti.** Sia nel Laboratorio sia durante i cinque interventi, l'ambientazione illustrata occupa quasi l'intera finestra; i personaggi compaiono grandi in primo piano a sinistra e parlano in **fumetti** arrotondati con codina e ombra morbida.
+2. **Fascicolo d'indagine a comparsa (`📁 Fascicolo`).** Si apre in sovrimpressione sul lato destro (lasciando visibili scena e personaggio a sinistra) dalla barra superiore, dai pulsanti `Apri:` o dalle pillole rapide delle prove, e si richiude con `Torna alla decisione` o `Esc`. Email, ispezioni di URL, log in stile terminale scuro e testimonianze si sbloccano progressivamente evitando anticipazioni premature, insieme alla voce `💬 Rileggi chiamata`.
+3. **Dock compatto con cinque meccaniche decisionali.** Si posiziona in basso a destra accanto al personaggio, senza scorrimento e senza coprire il fumetto:
+   - **Scelta ragionata** a 4 opzioni realistiche;
+   - **Ispezione forense (`🚩`)** per segnalare anomalie reali distinguendole dai falsi miti (es. il lucchetto `https://`);
+   - **Codice di recupero monouso** da abbinare a servizio, ID account e stato di utilizzo;
+   - **Piano d'azione multiplo (`☑`)** per il contenimento e la messa in sicurezza;
+   - **Cronologia verticale (`▲ / ▼`)** per riordinare gli eventi dai registri sincronizzati.
+4. **Guida contestuale di Marta.** Chiedere un indizio o ricevere una spiegazione su un errore fa intervenire Marta nel fumetto, mentre la domanda rimane visibile anche nel dock decisionale.
 
-Gli interventi si sbloccano in sequenza. Non ci sono timer né limiti ai tentativi. Al termine di ogni incarico si torna al laboratorio; alla riapertura del gioco, un intervento già iniziato riprende nella sua ambientazione.
+Gli interventi si sbloccano in sequenza. Non ci sono timer né limiti ai tentativi.
 
-## I quattro interventi
+## I cinque interventi
 
-| Caso | Cliente | Cosa impari |
+| Caso | Cliente e ambiente | Cosa impari |
 | --- | --- | --- |
-| **Una multa inattesa** | Signora Rosa | Valutare un messaggio sospetto e verificare una richiesta tramite un canale indipendente. |
-| **La chiave dimenticata** | Carlo, artigiano | Seguire un recupero autorizzato dell'accesso usando identificativi e indizi coerenti. |
-| **Messaggi che non ho scritto** | Giulia | Collegare phishing, richieste MFA e sessioni non riconosciute; costruire un piano di contenimento. |
-| **Lunedì, ore 09:17** | Elena, Officina Forma | Ricostruire un incidente aziendale, ordinare gli eventi e distinguere fatti e ipotesi. |
+| **01 · Una multa inattesa** | Signora Rosa · Casa di Rosa | Smascherare sottodomini ingannevoli e il falso mito di `https://`; verificare richieste urgenti su canali indipendenti. |
+| **02 · La chiave dimenticata** | Signor Carlo · Bottega di falegnameria | Seguire un recupero autorizzato abbinando servizio, ID e codici monouso non consumati; usare password uniche e MFA. |
+| **03 · Chiamata dall'antifrode** | Matteo · Caffè Centrale | Riconoscere vishing, spoofing del numero verde e degli SMS, la trappola dei codici OTP e l'abuso di software di teleassistenza; separare il Wi-Fi ospiti. |
+| **04 · Messaggi che non ho scritto** | Giulia · Assistenza da remoto | Collegare phishing, bombardamento di notifiche MFA (*MFA fatigue*), sessioni attive e regole nascoste di inoltro/cestino. |
+| **05 · Lunedì, ore 09:17** | Elena · Officina Forma | Contenere un attacco ransomware senza distruggere prove volatili, ordinare 5 eventi sui log e distinguere fatti accertati, ipotesi e limiti del backup (RPO). |
 
-La campagna comprende **13 passaggi decisionali**, **6 personaggi** e **4 ambientazioni**. Il caso di Giulia si svolge da remoto, dal laboratorio.
+La campagna comprende **5 casi**, **18 passaggi decisionali**, **7 personaggi** e **5 ambientazioni**.
 
-| Il laboratorio | La bottega di Carlo | Officina Forma |
-| :---: | :---: | :---: |
-| ![Laboratorio informatico](pronto-assistenza/assets/scenes/workshop-512.png) | ![Bottega di falegnameria](pronto-assistenza/assets/scenes/studio-512.png) | ![Ufficio aziendale](pronto-assistenza/assets/scenes/company-512.png) |
+| Il laboratorio | La bottega di Carlo | Caffè Centrale | Officina Forma |
+| :---: | :---: | :---: | :---: |
+| ![Laboratorio](pronto-assistenza/assets/scenes/workshop-512.png) | ![Bottega](pronto-assistenza/assets/scenes/studio-512.png) | ![Caffè Centrale](pronto-assistenza/assets/scenes/cafe-512.png) | ![Officina Forma](pronto-assistenza/assets/scenes/company-512.png) |
 
 ## Comandi
 
 | Comando | Azione |
 | --- | --- |
-| Mouse | Scegli una risposta, consulta le prove e prosegui i dialoghi. |
+| Mouse | Consulta prove, seleziona anomalie, riordina eventi e conferma decisioni. |
 | Tab / Spazio | Naviga tra i controlli e attiva i pulsanti. |
 | Invio | Verifica il codice di recupero nel relativo campo. |
+| Rotella | Scorre i documenti lunghi, la trascrizione della chiamata e il taccuino. |
 | F11 | Attiva o disattiva lo schermo intero. |
 | Esc | Esce dallo schermo intero o torna al laboratorio. |
-| Rotella | Scorre i documenti lunghi, il registro e i rapporti. |
-| Ingrandisci scena | Mostra l'illustrazione completa in una finestra dedicata. |
+| Ingrandisci scena | Mostra l'illustrazione completa ad alta risoluzione in una finestra dedicata. |
 
-La finestra supporta dimensioni da **1000 × 690** in su. Gli sfondi mantengono le proporzioni e restano interi. I dialoghi sono testuali, senza doppiaggio; gli effetti sonori arcade sono disponibili su Windows.
+La finestra supporta dimensioni da **1000 × 690** in su e si adatta automaticamente alla scala DPI su Windows. Gli effetti sonori arcade sono attivi su Windows e disattivabili dalla barra superiore.
 
 ## Salvataggi e punteggio
 
-I progressi si salvano automaticamente in `pronto-assistenza/saves/progress.json`. Ogni caso parte da **100 punti**: il primo errore di un passaggio costa 10 punti, un indizio costa 5 punti. Ripetere errori o richieste di indizio nello stesso passaggio non accumula ulteriori penalità.
+I progressi si salvano automaticamente in modo atomico in `pronto-assistenza/saves/progress.json`. Ogni caso parte da **100 punti**: il primo errore confermato in un passaggio costa 10 punti, chiedere l'indizio di Marta costa 5 punti. Ripetere errori o rileggere l'indizio nello stesso passaggio non accumula ulteriori penalità; invii vuoti vengono bloccati senza penalità.
 
-Durante la sessione, consultare le prove conserva le risposte ancora in preparazione; queste non vengono mantenute alla chiusura del gioco. Il taccuino consente di esportare un rapporto `.txt`. **Nuova campagna** chiede conferma prima di sostituire i progressi.
-
-Per giocare con un profilo separato, dalla radice della repository:
+Il **Taccuino del tecnico** raccoglie i ragionamenti sbloccati e le lezioni consolidate e consente di esportare un rapporto `.txt`. Per giocare con un profilo separato:
 
 ```bash
 python pronto-assistenza/main.py --save pronto-assistenza/saves/dimostrazione.json
 ```
 
-Salvataggi, log e file temporanei sono esclusi dal controllo di versione.
-
 ## Struttura del progetto
 
 ```text
 pronto-assistenza/
-├── main.py                 # Finestra, navigazione e avvio
-├── case_ui.py              # Interventi, decisioni e fascicolo
-├── conversation.py         # Personaggi e nuvolette
-├── engine.py               # Regole, punteggi e salvataggi
-├── content.py              # Dialoghi, prove e soluzioni
-├── scenes.py               # Adattamento degli sfondi
-├── assets/                 # Immagini, suoni, varianti e prompt
-├── tests/                  # Test della logica e dell'interfaccia
-├── tools/                  # Preparazione delle immagini
-└── avvia.cmd               # Avvio su Windows
+├── main.py                 # Finestra, barra di avanzamento, Hub a 2 colonne e Taccuino
+├── case_ui.py              # Postazione investigativa affiancata, fascicolo stilizzato e 5 tipi di puzzle
+├── conversation.py         # Scena non ostruita, ritratti trasparenti e riquadro dialoghi
+├── engine.py               # Regole, prove progressive, feedback diagnostici, punteggi e salvataggi
+├── content.py              # Sceneggiatura, prove e soluzioni dei 5 casi (18 passaggi)
+├── scenes.py               # Adattamento proporzionale degli sfondi
+├── assets/                 # 5 ambientazioni, 7 personaggi, suoni, varianti scalate e prompt
+├── tests/                  # Test automatici della logica e dell'interfaccia Tkinter
+├── tools/                  # Script di preparazione varianti immagini (sviluppo)
+└── avvia.cmd               # Avvio rapido su Windows
 documentazione/
 └── Pronto_assistenza_Game_Design_Document.docx
 ```
 
-Il [manuale del gioco](pronto-assistenza/README.md) approfondisce le scelte didattiche, i file e i riferimenti. Il [Game Design Document](documentazione/Pronto_assistenza_Game_Design_Document.docx) descrive il progetto iniziale; l'implementazione continua a evolvere.
+Il [manuale tecnico del gioco](pronto-assistenza/README.md) approfondisce le scelte didattiche, i riferimenti di sicurezza e i dettagli dei file. Il [Game Design Document](documentazione/Pronto_assistenza_Game_Design_Document.docx) documenta l'impianto progettuale originario da cui l'implementazione si è evoluta.
 
 ## Verifiche e sviluppo
 
-Dalla cartella del gioco:
+Dalla cartella `pronto-assistenza`:
 
 ```bash
 cd pronto-assistenza
@@ -108,17 +110,15 @@ python -m unittest discover -s tests -v
 python -m py_compile main.py engine.py content.py scenes.py conversation.py case_ui.py
 ```
 
-I **17 test** coprono progressione, salvataggi, punteggi, puzzle, percorso completo attraverso l'interfaccia, visibilità delle risposte, personaggi, dialoghi e cambio scena. I test grafici richiedono Tkinter e un display disponibile e aprono finestre temporanee. Utilizzano salvataggi di prova separati dalla partita principale.
+I **20 test automatici** verificano campagna completa sui 5 casi e 18 passaggi, salvataggio/ripresa, migrazione di salvataggi iniziali precedenti, sblocco progressivo delle prove senza spoiler, blocco senza penalità degli input vuoti, feedback diagnostici mirati, percorso completo attraverso i widget grafici, adattamento alle risoluzioni supportate (`1000×690`, `1280×720`, `1420×960`), trasparenza dei 7 personaggi e ordinamento verticale della cronologia.
 
-Solo per rigenerare le varianti delle immagini serve **Pillow**:
+Solo per rigenerare le varianti delle immagini dagli originali serve **Pillow**:
 
 ```bash
 python -m pip install Pillow
 python tools/prepare_scene_images.py
 python tools/prepare_characters.py
 ```
-
-Gli originali e le varianti pronte all'uso sono già inclusi nella repository.
 
 ## Progetto e crediti
 
@@ -128,6 +128,4 @@ Progetto didattico per **Serious Games for Cyber Security**, realizzato da:
 - Francesco Troiano
 - Francesco Squarcella Gorgoglione
 
-Sfondi e personaggi sono stati generati con **Imagegen** e integrati nell'applicazione. I prompt delle ambientazioni sono conservati in [`assets/prompts.json`](pronto-assistenza/assets/prompts.json) e nelle revisioni successive; quelli dei personaggi in [`assets/characters/prompts.json`](pronto-assistenza/assets/characters/prompts.json). Gli effetti sonori sono sintetizzati per il gioco.
-
-Tutti i casi, i servizi, i codici e i domini `.example` sono fittizi. Il gioco non apre collegamenti, non analizza dispositivi reali e non modifica impostazioni di sicurezza. Il punteggio misura le decisioni nella simulazione; le verifiche software non costituiscono una valutazione dell'efficacia educativa.
+Tutti i casi, i servizi, i codici e i domini `.example` sono fittizi. Il gioco non apre collegamenti, non analizza dispositivi reali e non modifica impostazioni di sicurezza.

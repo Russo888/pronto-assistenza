@@ -25,6 +25,10 @@
     {
       "id": "tecnico",
       "prompt": "Use case: stylized-concept. Asset type: single transparent character portrait sprite for the Italian 2D game Pronto assistenza. Primary request: create ONE original character, shown from waist up, centered, entire head, hair, shoulders, forearms and hands inside the image with generous clear margins. Subject: The player character, Italian IT repair technician man about 30, short dark brown hair, short neat beard, navy work overshirt over a teal T-shirt, a small screwdriver clipped in chest pocket, friendly attentive face, relaxed open-handed gesture. Style: polished cartoon arcade adventure, bold clean dark outlines, appealing slightly exaggerated facial features, simple two-tone cel shading and broad warm color shapes, consistent with a hand-illustrated cozy Italian cartoon game. Readable face at small size; simple detail, no photorealism, no painterly skin or realistic textures, no anime. Front three-quarter pose, looking toward viewer, friendly everyday person. Only the single character on genuine transparent alpha background; no scene, no shadow plane, no border, no text, no watermark, no speech bubble, no additional people. Square composition. Keep lower torso completely visible rather than clipped by image edge."
+    },
+    {
+      "id": "matteo",
+      "prompt": "Use case: stylized-concept. Asset type: single transparent character portrait sprite for Pronto assistenza. Matteo, Italian café owner about 38, wavy dark brown hair, light stubble, friendly worried expression, white rolled-sleeve collared shirt under a forest-green barista apron, holding a smartphone in one hand and gesturing openly with the other. Bold clean dark cartoon outlines, cel shading, transparent alpha background."
     }
   ]
 }
