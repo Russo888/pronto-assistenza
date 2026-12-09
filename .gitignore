@@ -1,0 +1,15 @@
+# File locali di lavoro e dati generati durante le partite
+tmp/
+**/__pycache__/
+*.py[cod]
+**/saves/
+**/logs/
+**/dist/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
+~$*.docx

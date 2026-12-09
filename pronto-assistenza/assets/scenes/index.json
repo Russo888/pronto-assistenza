@@ -1,0 +1,350 @@
+{
+  "company.png": [
+    {
+      "file": "company-256.png",
+      "width": 256,
+      "height": 144
+    },
+    {
+      "file": "company-320.png",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "company-384.png",
+      "width": 384,
+      "height": 216
+    },
+    {
+      "file": "company-448.png",
+      "width": 448,
+      "height": 252
+    },
+    {
+      "file": "company-512.png",
+      "width": 512,
+      "height": 288
+    },
+    {
+      "file": "company-576.png",
+      "width": 576,
+      "height": 324
+    },
+    {
+      "file": "company-640.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "file": "company-704.png",
+      "width": 704,
+      "height": 396
+    },
+    {
+      "file": "company-768.png",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "company-832.png",
+      "width": 832,
+      "height": 468
+    },
+    {
+      "file": "company-896.png",
+      "width": 896,
+      "height": 504
+    },
+    {
+      "file": "company-960.png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "file": "company-1024.png",
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "file": "company-1152.png",
+      "width": 1152,
+      "height": 648
+    },
+    {
+      "file": "company-1280.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "company-1440.png",
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "company-1600.png",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "home.png": [
+    {
+      "file": "home-256.png",
+      "width": 256,
+      "height": 144
+    },
+    {
+      "file": "home-320.png",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "home-384.png",
+      "width": 384,
+      "height": 216
+    },
+    {
+      "file": "home-448.png",
+      "width": 448,
+      "height": 252
+    },
+    {
+      "file": "home-512.png",
+      "width": 512,
+      "height": 288
+    },
+    {
+      "file": "home-576.png",
+      "width": 576,
+      "height": 324
+    },
+    {
+      "file": "home-640.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "file": "home-704.png",
+      "width": 704,
+      "height": 396
+    },
+    {
+      "file": "home-768.png",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "home-832.png",
+      "width": 832,
+      "height": 468
+    },
+    {
+      "file": "home-896.png",
+      "width": 896,
+      "height": 504
+    },
+    {
+      "file": "home-960.png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "file": "home-1024.png",
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "file": "home-1152.png",
+      "width": 1152,
+      "height": 648
+    },
+    {
+      "file": "home-1280.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "home-1440.png",
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "home-1600.png",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "studio.png": [
+    {
+      "file": "studio-256.png",
+      "width": 256,
+      "height": 144
+    },
+    {
+      "file": "studio-320.png",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "studio-384.png",
+      "width": 384,
+      "height": 216
+    },
+    {
+      "file": "studio-448.png",
+      "width": 448,
+      "height": 252
+    },
+    {
+      "file": "studio-512.png",
+      "width": 512,
+      "height": 288
+    },
+    {
+      "file": "studio-576.png",
+      "width": 576,
+      "height": 324
+    },
+    {
+      "file": "studio-640.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "file": "studio-704.png",
+      "width": 704,
+      "height": 396
+    },
+    {
+      "file": "studio-768.png",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "studio-832.png",
+      "width": 832,
+      "height": 468
+    },
+    {
+      "file": "studio-896.png",
+      "width": 896,
+      "height": 504
+    },
+    {
+      "file": "studio-960.png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "file": "studio-1024.png",
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "file": "studio-1152.png",
+      "width": 1152,
+      "height": 648
+    },
+    {
+      "file": "studio-1280.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "studio-1440.png",
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "studio-1600.png",
+      "width": 1600,
+      "height": 900
+    }
+  ],
+  "workshop.png": [
+    {
+      "file": "workshop-256.png",
+      "width": 256,
+      "height": 144
+    },
+    {
+      "file": "workshop-320.png",
+      "width": 320,
+      "height": 180
+    },
+    {
+      "file": "workshop-384.png",
+      "width": 384,
+      "height": 216
+    },
+    {
+      "file": "workshop-448.png",
+      "width": 448,
+      "height": 252
+    },
+    {
+      "file": "workshop-512.png",
+      "width": 512,
+      "height": 288
+    },
+    {
+      "file": "workshop-576.png",
+      "width": 576,
+      "height": 324
+    },
+    {
+      "file": "workshop-640.png",
+      "width": 640,
+      "height": 360
+    },
+    {
+      "file": "workshop-704.png",
+      "width": 704,
+      "height": 396
+    },
+    {
+      "file": "workshop-768.png",
+      "width": 768,
+      "height": 432
+    },
+    {
+      "file": "workshop-832.png",
+      "width": 832,
+      "height": 468
+    },
+    {
+      "file": "workshop-896.png",
+      "width": 896,
+      "height": 504
+    },
+    {
+      "file": "workshop-960.png",
+      "width": 960,
+      "height": 540
+    },
+    {
+      "file": "workshop-1024.png",
+      "width": 1024,
+      "height": 576
+    },
+    {
+      "file": "workshop-1152.png",
+      "width": 1152,
+      "height": 648
+    },
+    {
+      "file": "workshop-1280.png",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "workshop-1440.png",
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "workshop-1600.png",
+      "width": 1600,
+      "height": 900
+    }
+  ]
+}

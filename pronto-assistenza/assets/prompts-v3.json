@@ -1,0 +1,8 @@
+{
+  "tool": "Built-in image_gen",
+  "revision": 3,
+  "changes": "Solo il ritratto di Padre Pio: più cartoon, meno dettagli, coerente con gli altri quadri.",
+  "prompts": {
+    "home": "Use case: precise-object-edit. Edit the attached full game background with ONE extremely localized change: repaint ONLY the image inside the large ornate golden portrait frame on the rear wall (above the floor lamp, left of the window). Keep Padre Pio recognizable as a kindly elderly Capuchin friar with a white beard, brown habit and hands together, but simplify this tiny portrait dramatically to match the very simple cartoon family portraits in the other nearby frames. Use flat broad color shapes, just one or two shading tones, simple dark dot or short-line eyes, a simple nose, a single white beard shape with no individual hairs, a few bold smooth outlines and minimal facial details. It must look like a small background cartoon painting, NOT a finely rendered or realistic face: no skin texture, no wrinkles, no realistic anatomy shading, no finely drawn beard, no glossy highlights. Keep the existing gold frame, portrait size and location unchanged. Preserve ALL surrounding pixels and composition as faithfully as possible: the room, furniture, other framed pictures, all objects, lighting, colors, style and detail level of the rest of the room, and Castel del Monte visible through the window must remain unchanged. Preserve the wide 16:9 composition and image resolution. No new text, no watermark. Do not simplify the rest of the scene; only simplify Padre Pio inside his frame."
+  }
+}

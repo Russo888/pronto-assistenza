@@ -1,0 +1,404 @@
+{
+  "rosa": [
+    {
+      "file": "rosa-64.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "rosa-80.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "file": "rosa-96.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "rosa-112.png",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "file": "rosa-128.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "rosa-144.png",
+      "width": 144,
+      "height": 144
+    },
+    {
+      "file": "rosa-160.png",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "file": "rosa-192.png",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "file": "rosa-224.png",
+      "width": 224,
+      "height": 224
+    },
+    {
+      "file": "rosa-256.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "rosa-320.png",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "file": "rosa-384.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "file": "rosa-512.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "carlo": [
+    {
+      "file": "carlo-64.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "carlo-80.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "file": "carlo-96.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "carlo-112.png",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "file": "carlo-128.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "carlo-144.png",
+      "width": 144,
+      "height": 144
+    },
+    {
+      "file": "carlo-160.png",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "file": "carlo-192.png",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "file": "carlo-224.png",
+      "width": 224,
+      "height": 224
+    },
+    {
+      "file": "carlo-256.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "carlo-320.png",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "file": "carlo-384.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "file": "carlo-512.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "giulia": [
+    {
+      "file": "giulia-64.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "giulia-80.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "file": "giulia-96.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "giulia-112.png",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "file": "giulia-128.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "giulia-144.png",
+      "width": 144,
+      "height": 144
+    },
+    {
+      "file": "giulia-160.png",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "file": "giulia-192.png",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "file": "giulia-224.png",
+      "width": 224,
+      "height": 224
+    },
+    {
+      "file": "giulia-256.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "giulia-320.png",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "file": "giulia-384.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "file": "giulia-512.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "elena": [
+    {
+      "file": "elena-64.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "elena-80.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "file": "elena-96.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "elena-112.png",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "file": "elena-128.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "elena-144.png",
+      "width": 144,
+      "height": 144
+    },
+    {
+      "file": "elena-160.png",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "file": "elena-192.png",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "file": "elena-224.png",
+      "width": 224,
+      "height": 224
+    },
+    {
+      "file": "elena-256.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "elena-320.png",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "file": "elena-384.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "file": "elena-512.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "marta": [
+    {
+      "file": "marta-64.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "marta-80.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "file": "marta-96.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "marta-112.png",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "file": "marta-128.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "marta-144.png",
+      "width": 144,
+      "height": 144
+    },
+    {
+      "file": "marta-160.png",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "file": "marta-192.png",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "file": "marta-224.png",
+      "width": 224,
+      "height": 224
+    },
+    {
+      "file": "marta-256.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "marta-320.png",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "file": "marta-384.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "file": "marta-512.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "tecnico": [
+    {
+      "file": "tecnico-64.png",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "file": "tecnico-80.png",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "file": "tecnico-96.png",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "file": "tecnico-112.png",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "file": "tecnico-128.png",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "file": "tecnico-144.png",
+      "width": 144,
+      "height": 144
+    },
+    {
+      "file": "tecnico-160.png",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "file": "tecnico-192.png",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "file": "tecnico-224.png",
+      "width": 224,
+      "height": 224
+    },
+    {
+      "file": "tecnico-256.png",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "file": "tecnico-320.png",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "file": "tecnico-384.png",
+      "width": 384,
+      "height": 384
+    },
+    {
+      "file": "tecnico-512.png",
+      "width": 512,
+      "height": 512
+    }
+  ]
+}
