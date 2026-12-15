@@ -143,7 +143,7 @@ class App(CaseInterface):
         self.root.title("Pronto, assistenza? | Indagini digitali a Borgoluce")
         self.root.configure(bg=BG)
 
-        # Finestra calibrata in proporzione 16:9 così lo sfondo riempie quasi tutto lo schermo
+        # Dimensioni della finestra quando si esce dalla modalità a schermo intero.
         dpi_scale = max(1.0, root.winfo_fpixels("1i") / 96.0)
         screen_w, screen_h = root.winfo_screenwidth(), root.winfo_screenheight()
         min_w = min(screen_w - 40, round(1000 * dpi_scale))
@@ -288,7 +288,15 @@ class App(CaseInterface):
     def toggle_fullscreen(self, _=None):
         self.fullscreen = not self.fullscreen
         self.root.attributes("-fullscreen", self.fullscreen)
+        self.view_button.configure(text=self.view_label())
         return "break"
+
+    def view_label(self):
+        return "F11 · In finestra" if self.fullscreen else "F11 · Schermo intero"
+
+    def add_view_button(self, footer):
+        self.view_button = self.button(footer, self.view_label(), self.toggle_fullscreen, size=8, padx=8, pady=1)
+        self.view_button.pack(side="right", padx=(0, 6))
 
     def escape(self, _=None):
         if self.fullscreen:
@@ -325,7 +333,7 @@ class App(CaseInterface):
         self.render()
 
     # ------------------------------------------------------------------
-    # Guscio finestra compatto per massimizzare la scena quasi a tutto schermo
+    # Barre sopra e sotto l'area della scena
     # ------------------------------------------------------------------
     def render(self):
         self.scene_canvas = None
@@ -382,7 +390,9 @@ class App(CaseInterface):
         ).pack(side="left")
 
         self.main = tk.Frame(self.root, bg=BG)
-        self.main.grid(row=1, column=0, sticky="nsew", padx=6, pady=3)
+        self.main.grid(row=1, column=0, sticky="nsew")
+        if self.screen == "journal":
+            self.main.grid_configure(padx=6, pady=3)
         self.main.grid_columnconfigure(0, weight=1)
         self.main.grid_rowconfigure(0, weight=1)
 
@@ -404,9 +414,10 @@ class App(CaseInterface):
                 padx=8,
                 pady=1,
             ).pack(side="right")
+        self.add_view_button(footer)
         self.label(
             footer,
-            "F11 Schermo intero · ESC Laboratorio · TAB Naviga",
+            "ESC Laboratorio · TAB Naviga",
             8,
             MUTED,
             wraplength=0,
@@ -492,7 +503,7 @@ class App(CaseInterface):
             ).pack(side="left", padx=2)
 
         self.main = tk.Frame(self.root, bg=BG)
-        self.main.grid(row=1, column=0, sticky="nsew", padx=6, pady=3)
+        self.main.grid(row=1, column=0, sticky="nsew")
         self.build_case()
 
         footer = tk.Frame(self.root, bg=BG, padx=14, pady=2)
@@ -512,16 +523,17 @@ class App(CaseInterface):
             padx=8,
             pady=1,
         ).pack(side="right")
+        self.add_view_button(footer)
         self.label(
             footer,
-            "F11 Schermo intero · ESC Chiudi fascicolo / Laboratorio",
+            "ESC Chiudi fascicolo / Laboratorio",
             8,
             MUTED,
             wraplength=0,
         ).pack(side="right", padx=(0, 10))
 
     # ------------------------------------------------------------------
-    # HUB: Laboratorio quasi a tutto schermo con Marta + Fumetto + Registro flottante
+    # Laboratorio con Marta, fumetto e registro degli interventi
     # ------------------------------------------------------------------
     def build_hub(self):
         available = next(
@@ -669,16 +681,19 @@ class App(CaseInterface):
         win.title(title + " · Scena completa")
         win.configure(bg=BG)
         win.transient(self.root)
-        width = max(600, self.root.winfo_width(), min(1600, self.root.winfo_screenwidth() - 40))
-        height = max(400, self.root.winfo_height(), min(1020, self.root.winfo_screenheight() - 60))
-        win.geometry(f"{width}x{height}")
-        win.minsize(480, 320)
+        if self.fullscreen:
+            win.attributes("-fullscreen", True)
+        else:
+            width = max(600, self.root.winfo_width(), min(1600, self.root.winfo_screenwidth() - 40))
+            height = max(400, self.root.winfo_height(), min(1020, self.root.winfo_screenheight() - 60))
+            win.geometry(f"{width}x{height}")
+            win.minsize(480, 320)
         bar = tk.Frame(win, bg=PANEL, padx=14, pady=6)
         bar.pack(fill="x")
         self.button(bar, "Torna al gioco", win.destroy, primary=True, size=10, padx=12, pady=4).pack(side="right")
         self.label(bar, title, 14, GOLD, True, wraplength=0).pack(side="left")
-        canvas = SceneCanvas(win, self.scene_images, image, bg=BG)
-        canvas.pack(fill="both", expand=True, padx=4, pady=4)
+        canvas = SceneCanvas(win, self.scene_images, image, cover=False, bg=BG)
+        canvas.pack(fill="both", expand=True)
 
         def close(_=None):
             win.destroy()
@@ -852,7 +867,7 @@ class App(CaseInterface):
             ),
             (
                 "5 · Comandi rapidi",
-                "Mouse o Tab/Spazio per interagire · Rotella per scorrere i documenti · Invio per verificare un codice · F11 per lo schermo intero · Esc per chiudere il fascicolo o tornare al laboratorio.",
+                "Mouse o Tab/Spazio per interagire · Rotella per scorrere i documenti · Invio per verificare un codice · F11 per alternare schermo intero e finestra · Esc per uscire dallo schermo intero, chiudere il fascicolo o tornare al laboratorio.",
             ),
         ]:
             self.label(body, title, 11, TEAL, True, wraplength=0).pack(fill="x", pady=(11, 0))
@@ -880,7 +895,8 @@ def main():
     args = parser.parse_args()
     enable_windows_dpi()
     root = tk.Tk()
-    App(root, args.save)
+    app = App(root, args.save)
+    app.toggle_fullscreen()
     root.mainloop()
 
 

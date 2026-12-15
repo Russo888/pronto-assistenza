@@ -1,4 +1,4 @@
-"""Prova integrata del palco quasi a tutto schermo con personaggi, fumetti, fascicolo a comparsa e 5 casi."""
+"""Prova integrata della scena con personaggi, fumetti, fascicolo a comparsa e 5 casi."""
 from pathlib import Path
 import tempfile
 import tkinter as tk
@@ -68,9 +68,26 @@ class InterfaceTests(unittest.TestCase):
             self.assertLessEqual(bottom, panel.canvas.winfo_height())
         self.assertLessEqual(
             panel.canvas.bbox(panel.text_item)[3],
-            panel.controls_y + 2,
+            panel.controls_y,
             "Testo e controlli nel fumetto non devono sovrapporsi",
         )
+        self.assertLessEqual(panel.canvas.bbox(panel.name_item)[3], panel.canvas.bbox(panel.text_item)[1])
+        self.assertEqual(panel.canvas.bbox(panel.portrait_item)[3], panel.canvas.winfo_height())
+        if panel.next.winfo_ismapped():
+            self.assertEqual(panel.next.winfo_pixels(panel.next.cget("wraplength")), 0)
+            self.assertGreaterEqual(panel.next.winfo_height(), panel.next.winfo_reqheight())
+            self.assertGreaterEqual(panel.next.winfo_width(), panel.next.winfo_reqwidth())
+            self.assertLessEqual(panel.controls_y + panel.controls.winfo_height(), panel.bubble_bounds[3])
+
+    def assert_scene_covered(self, canvas):
+        left, top, right, bottom = canvas.bbox(canvas.item)
+        self.assertLessEqual(left, 0)
+        self.assertLessEqual(top, 0)
+        self.assertGreaterEqual(right, canvas.winfo_width())
+        self.assertGreaterEqual(bottom, canvas.winfo_height())
+        self.assertLessEqual(abs(left + right - canvas.winfo_width()), 1)
+        self.assertLessEqual(abs(top + bottom - canvas.winfo_height()), 1)
+        self.assertEqual(canvas.winfo_width(), self.root.winfo_width())
 
     def assert_decisions_visible(self):
         self.refresh()
@@ -206,7 +223,37 @@ class InterfaceTests(unittest.TestCase):
             self.click("Nuova campagna")
         self.assertEqual(self.app.screen, "journal")
 
-    def test_whole_scenes_fit_after_resize_and_can_be_enlarged(self):
+    def test_dialogue_buttons_fit_at_different_display_scales(self):
+        original = self.root.tk.call("tk", "scaling")
+        self.addCleanup(self.root.tk.call, "tk", "scaling", original)
+        self.root.maxsize(4096, 2400)
+        for width, height, scale in [(1000, 690, 1), (1366, 768, 1.25), (1920, 1080, 1.5),
+                                     (2760, 1670, 2), (2880, 1800, 2), (1000, 690, 2)]:
+            with self.subTest(width=width, height=height, scale=scale):
+                self.root.tk.call("tk", "scaling", scale * 96 / 72)
+                self.root.geometry(f"{width}x{height}+3000+3000")
+                self.app.go_hub()
+                self.refresh()
+                panel = self.app.dialogue
+                self.assert_scene_covered(panel.canvas)
+                self.assert_bubble_bounds(panel)
+                self.assertLessEqual(panel.bubble_bounds[2], panel.overlay_widget.winfo_x())
+                # Controlla anche il passaggio dall'ultima pagina al pulsante della chiamata.
+                panel.text = (panel.text + " ") * 6
+                panel.paint()
+                self.refresh()
+                self.assertGreater(len(panel.pages), 1)
+                self.assert_bubble_bounds(panel)
+                self.finish_speech()
+                self.assertEqual(panel.next.cget("text"), "Rispondi alla chiamata")
+                self.assertTrue(panel.next.winfo_ismapped())
+                self.assert_bubble_bounds(panel)
+                self.click("Rispondi alla chiamata")
+                self.finish_speech()
+                self.assertEqual(self.app.dialogue.next.cget("text"), "Continua la conversazione")
+                self.assert_bubble_bounds(self.app.dialogue)
+
+    def test_scenes_fill_window_and_preview_shows_complete_illustration(self):
         self.finish_speech()
         self.click("Rispondi alla chiamata")
         self.root.deiconify()
@@ -222,11 +269,7 @@ class InterfaceTests(unittest.TestCase):
                 self.refresh()
                 source = self.app.scene_images.source(name)
                 self.assertGreater(source.height(), 800)
-                left, top, right, bottom = canvas.bbox(canvas.item)
-                self.assertGreaterEqual(left, 0)
-                self.assertGreaterEqual(top, 0)
-                self.assertLessEqual(right, canvas.winfo_width())
-                self.assertLessEqual(bottom, canvas.winfo_height())
+                self.assert_scene_covered(canvas)
                 self.assertAlmostEqual(
                     canvas.photo.width() / canvas.photo.height(),
                     source.width() / source.height(),
@@ -248,7 +291,11 @@ class InterfaceTests(unittest.TestCase):
         windows = [w for w in self.root.winfo_children() if isinstance(w, tk.Toplevel)]
         self.assertEqual(len(windows), 1)
         enlarged = next(w for w in descendants(windows[0]) if isinstance(w, SceneCanvas))
-        self.assertGreaterEqual(enlarged.photo.width(), canvas.photo.width())
+        left, top, right, bottom = enlarged.bbox(enlarged.item)
+        self.assertGreaterEqual(left, 0)
+        self.assertGreaterEqual(top, 0)
+        self.assertLessEqual(right, enlarged.winfo_width())
+        self.assertLessEqual(bottom, enlarged.winfo_height())
         self.assertEqual(len(enlarged.find_all()), 1)
         self.click("Torna al gioco")
         self.assertEqual(before, self.app.game.report())
@@ -296,6 +343,8 @@ class InterfaceTests(unittest.TestCase):
                 seen_ids.add(cid)
                 self.assertIn(cid, self.app.character_images.variants)
                 self.assertTrue(panel.photo.transparency_get(0, 0), f"Sfondo non trasparente per {cid}")
+                self.assertFalse(panel.photo.transparency_get(panel.photo.width() // 2, panel.photo.height() - 1),
+                                 f"Margine sotto il personaggio {cid}")
                 self.assertEqual(" ".join(panel.pages).split(), text.split())
                 for i in range(len(panel.pages)):
                     panel.page = i

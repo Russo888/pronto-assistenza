@@ -23,7 +23,9 @@ In alternativa su Windows: `py main.py` oppure doppio clic su `avvia.cmd`. Su Li
 
 ## Palco a tutto schermo, fumetti e meccaniche
 
-Sia nel Laboratorio sia durante i cinque casi, lo sfondo illustrato occupa quasi l'intera finestra in proporzione 16:9:
+Il gioco si avvia a **schermo intero**. Con **F11** o il pulsante in basso puoi passare alla modalità in finestra e tornare a schermo intero. Anche **Esc** permette di uscire dallo schermo intero.
+
+Lo sfondo riempie lo spazio fra le barre dei comandi e mantiene le proporzioni originali. Se necessario, parte dei bordi resta fuori campo. Con **Ingrandisci scena** puoi vedere l'illustrazione completa. Il fumetto adatta il testo e i pulsanti alle dimensioni della finestra e all'ingrandimento dello schermo.
 
 - **Personaggi e fumetti in scena**: il personaggio attivo compare grande in primo piano sul lato sinistro dell'ambiente e parla in un fumetto arrotondato con codina, ombra e pulsanti di avanzamento integrati. Nel Laboratorio Marta accoglie il giocatore nel fumetto accanto al pannello flottante del **Registro interventi**.
 - **Fascicolo d'indagine a comparsa (`📁 Fascicolo`)**: si apre in sovrimpressione sul lato destro della scena (tramite il pulsante nella barra superiore, i tasti `Apri:` o le pillole rapide delle prove nel dock) e si chiude con **Torna alla decisione** o `Esc`. Include le prove sbloccate progressivamente (`●` richieste, `✓` lette) e la voce **💬 Rileggi chiamata**, con vesti grafiche dedicate per email/SMS, console scura monospazio (log, allarmi, analisi URL) e schede cartacee.
@@ -57,7 +59,7 @@ python main.py --save saves/dimostrazione.json
 - `assets/originals/` e `assets/scenes/`: i 5 sfondi originali (`workshop`, `home`, `studio`, `cafe`, `company`) e le 85 varianti scalate.
 - `assets/characters/`: i 7 personaggi trasparenti (`rosa`, `carlo`, `matteo`, `giulia`, `elena`, `marta`, `tecnico`) e relative varianti.
 - `tools/prepare_scene_images.py` e `tools/prepare_characters.py`: rigenerano le varianti scalate dagli originali (richiedono Pillow solo in fase di sviluppo).
-- `tests/test_engine.py` e `tests/test_ui.py`: 20 test automatici su logica, salvataggi e interfaccia grafica.
+- `tests/test_engine.py` e `tests/test_ui.py` verificano logica, salvataggi e interfaccia grafica a diverse risoluzioni.
 
 ## Verifica automatica
 

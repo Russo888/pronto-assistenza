@@ -1,4 +1,4 @@
-"""Palco quasi a tutto schermo con sfondo intero, personaggio in primo piano e fumetto."""
+"""Scena adattiva con personaggio in primo piano e fumetto."""
 from collections import OrderedDict
 import json
 import math
@@ -57,19 +57,25 @@ class CharacterImages:
         key = character_id(speaker)
         if key not in self.variants:
             key = "tecnico"
-        candidates = [v for v in self.variants[key] if v["width"] <= width and v["height"] <= height]
+        zoom = 2 if min(width, height) >= 640 else 1
+        candidates = [v for v in self.variants[key] if v["width"] * zoom <= width and v["height"] * zoom <= height]
         variant = max(candidates, key=lambda v: v["height"]) if candidates else self.variants[key][0]
         filename = variant["file"]
-        if filename not in self.cache:
-            self.cache[filename] = tk.PhotoImage(master=self.master, file=str(self.directory / filename))
-        self.cache.move_to_end(filename)
+        cache_key = (filename, zoom)
+        if cache_key not in self.cache:
+            photo = tk.PhotoImage(master=self.master, file=str(self.directory / filename))
+            # I ritratti hanno un margine trasparente in basso pari a 8 px su 512.
+            if variant["height"] > 64:
+                photo.configure(height=variant["height"] - math.ceil(variant["height"] / 64))
+            self.cache[cache_key] = photo.zoom(zoom) if zoom > 1 else photo
+        self.cache.move_to_end(cache_key)
         while len(self.cache) > 28:
             self.cache.popitem(last=False)
-        return self.cache[filename]
+        return self.cache[cache_key]
 
 
 class DialoguePanel(tk.Frame):
-    """Scena quasi a tutto schermo con personaggio in primo piano, fumetto comic e slot overlay."""
+    """Posiziona personaggi, fumetto e pannelli nell'area visibile della scena."""
 
     def __init__(
         self,
@@ -109,12 +115,15 @@ class DialoguePanel(tk.Frame):
         self.controls_y = 0
         self.bubble_bounds = (0, 0, 0, 0)
 
-        self.font = tkfont.Font(self, family="Segoe UI", size=12)
+        self.font = tkfont.Font(self, family="Segoe UI", size=-16)
+        self.title_font = tkfont.Font(self, family="Segoe UI", size=-13, weight="bold")
+        self.badge_font = tkfont.Font(self, family="Segoe UI", size=-11, weight="bold")
+        self.scale = None
         self.canvas = SceneCanvas(self, scene_images, scene_name, bg=BG, width=1, height=1)
         self.canvas.pack(fill="both", expand=True)
 
         self.controls = tk.Frame(self.canvas, bg=PAPER)
-        self.counter = tk.Label(self.controls, bg=PAPER, fg="#4E656B", font=("Segoe UI", 9, "bold"))
+        self.counter = tk.Label(self.controls, bg=PAPER, fg="#4E656B")
         self.counter.pack(side="left")
         self.back = tk.Button(
             self.controls,
@@ -127,12 +136,12 @@ class DialoguePanel(tk.Frame):
             bd=0,
             padx=9,
             pady=3,
-            font=("Segoe UI", 9, "bold"),
             takefocus=True,
             cursor="hand2",
         )
         self.next = tk.Button(
             self.controls,
+            text=next_label or "Continua il testo ›",
             command=self.advance,
             bg=TEAL,
             fg=INK,
@@ -141,9 +150,7 @@ class DialoguePanel(tk.Frame):
             bd=0,
             padx=12,
             pady=4,
-            font=("Segoe UI", 10, "bold"),
             takefocus=True,
-            wraplength=260,
             cursor="hand2",
         )
         self.canvas.bind("<Configure>", self.paint)
@@ -189,31 +196,27 @@ class DialoguePanel(tk.Frame):
         self.canvas.delete("conversation")
         self.canvas.delete("overlay_win")
 
-        bbox = self.canvas.bbox(self.canvas.item)
-        if not bbox:
-            return
-        s_left, s_top, s_right, s_bottom = bbox
-        s_width = max(120, s_right - s_left)
-        s_height = max(120, s_bottom - s_top)
+        # La scena può estendersi oltre la finestra. Solo l'area visibile
+        # determina le posizioni e lo spazio a disposizione per il testo.
+        scale = max(1.0, min(self.winfo_fpixels("1i") / 96, w / 1000, h / 600))
+        if self.scale != scale:
+            self.scale = scale
+            self.font.configure(size=-round(16 * scale))
+            self.title_font.configure(size=-round(40 / 3 * scale))
+            self.badge_font.configure(size=-round(32 / 3 * scale))
+            # Assegna i font ai controlli prima di misurarli, già al primo disegno.
+            self.next.configure(font=self.title_font)
+            for widget in (self.back, self.counter):
+                widget.configure(font=("Segoe UI", -round(12 * scale), "bold"))
 
-        # Calcolo ingombro personaggio in primo piano a sinistra
-        if self.overlay_mode == "drawer":
-            p_max_w = int(w * 0.27)
-            p_max_h = int(s_height * 0.78)
-        elif self.overlay_mode == "hub":
-            p_max_w = int(s_width * 0.30)
-            p_max_h = int(s_height * 0.80)
-        elif self.overlay_mode == "dock":
-            p_max_w = int(w * 0.30)
-            p_max_h = int(s_height * 0.82)
-        else:
-            p_max_w = int(s_width * 0.38)
-            p_max_h = int(s_height * 0.88)
-
-        portrait_size = max(96, min(512, p_max_w, p_max_h))
+        max_w, max_h = {
+            "drawer": (0.27, 0.78),
+            "hub": (0.30, 0.80),
+            "dock": (0.30, 0.82),
+        }.get(self.overlay_mode, (0.38, 0.88))
+        portrait_size = max(96, int(min(w * max_w, h * max_h)))
         self.photo = self.images.fit(self.speaker, portrait_size, portrait_size)
-        px = max(6, s_left + 10)
-        py = min(h - 2, s_bottom)
+        px, py = 10, h
         self.portrait_item = self.canvas.create_image(
             px, py, image=self.photo, anchor="sw", tags="conversation"
         )
@@ -223,15 +226,18 @@ class DialoguePanel(tk.Frame):
         right_col_left = max(p_bbox[2] - int(self.photo.width() * 0.08), int(w * 0.28))
         right_col_left = min(right_col_left, w - 360)
         if self.overlay_mode == "hub":
-            bubble_right = min(w - 375, max(right_col_left + 290, int(w * 0.60)))
+            hub_w = min(round(430 * scale), max(315, int(w * 0.34)))
+            bubble_right = w - hub_w - 28
+            # Sui display stretti lascia spazio anche al contatore e al tasto indietro.
+            right_col_left = min(right_col_left, bubble_right - round(310 * scale))
         else:
-            bubble_right = min(w - 16, max(right_col_left + 330, s_right - 14))
+            bubble_right = w - 16
 
         # Se è aperto il cassetto del Fascicolo a tutta altezza, lascia il personaggio visibile e mostra il drawer
         if self.overlay_mode == "drawer" and self.overlay_widget is not None:
             drawer_left = max(int(w * 0.25), min(p_bbox[2] - 8, w - 620))
             drawer_right = w - 14
-            drawer_top = max(10, s_top + 10)
+            drawer_top = 10
             drawer_bottom = h - 10
             self.canvas.create_window(
                 drawer_left,
@@ -257,19 +263,31 @@ class DialoguePanel(tk.Frame):
         if not self.hide_bubble:
             left = max(16, right_col_left)
             right = max(left + 260, bubble_right)
-            top = max(12, s_top + 14)
+            top = 14
 
             if self.overlay_mode == "dock" and dock_req_h > 0:
                 avail_bubble_h = max(108, h - top - dock_req_h - 22)
-                max_bubble_h = min(230, avail_bubble_h)
+                max_bubble_h = min(round(230 * scale), avail_bubble_h)
             else:
-                max_bubble_h = min(260, max(145, int(s_height * 0.56)), h - top - 16)
+                max_bubble_h = min(round(260 * scale), int(h * 0.56), h - top - 16)
 
             text_width = max(140, right - left - 44)
+            disp_name = speaker_display_name(self.speaker)
+            name_y = top + 12
+            badge_y = name_y
+            header_h = self.title_font.metrics("linespace")
+            header_width = self.title_font.measure(disp_name) + self.badge_font.measure(self.badge_text) + 10
+            if self.badge_text and header_width > text_width:
+                badge_y += header_h
+                header_h += self.badge_font.metrics("linespace")
+            text_y = name_y + header_h + 4
+            controls_h = max(widget.winfo_reqheight() for widget in (self.next, self.back, self.counter))
             line_h = self.font.metrics("linespace")
             all_lines = self.lines(text_width)
-            needs_controls = bool(self.command) or (56 + len(all_lines) * line_h > max_bubble_h)
-            reserved = 88 if needs_controls else 52
+            reserved = text_y - top + 12
+            needs_controls = bool(self.command) or (reserved + len(all_lines) * line_h > max_bubble_h)
+            if needs_controls:
+                reserved += controls_h + 8
             lines_per_page = max(1, int((max_bubble_h - reserved) // line_h))
             self.pages = [
                 "\n".join(all_lines[i : i + lines_per_page])
@@ -277,7 +295,7 @@ class DialoguePanel(tk.Frame):
             ] or [""]
             self.page = min(max(0, self.page), len(self.pages) - 1)
             page_line_count = len(self.pages[self.page].split("\n"))
-            bubble_h = min(max_bubble_h, max(92, reserved + page_line_count * line_h))
+            bubble_h = max(92, reserved + page_line_count * line_h)
             bottom = top + bubble_h
             self.bubble_bounds = (left, top, right, bottom)
 
@@ -317,25 +335,22 @@ class DialoguePanel(tk.Frame):
             )
 
             # Targhetta nome interlocutore in stile fumetto
-            disp_name = speaker_display_name(self.speaker)
-            name_font = ("Segoe UI", 10, "bold")
             self.name_item = self.canvas.create_text(
                 left + 20,
-                top + 13,
+                name_y,
                 anchor="nw",
                 text=disp_name,
-                font=name_font,
+                font=self.title_font,
                 fill=pill_fg,
-                width=text_width - 110 if self.badge_text else text_width,
                 tags="conversation",
             )
             if self.badge_text:
                 self.canvas.create_text(
                     right - 18,
-                    top + 14,
+                    badge_y,
                     anchor="ne",
                     text=self.badge_text,
-                    font=("Segoe UI", 8, "bold"),
+                    font=self.badge_font,
                     fill="#4E656B",
                     tags="conversation",
                 )
@@ -343,12 +358,11 @@ class DialoguePanel(tk.Frame):
             # Testo della battuta
             self.text_item = self.canvas.create_text(
                 left + 20,
-                top + 36,
+                text_y,
                 anchor="nw",
                 text=self.pages[self.page],
                 font=self.font,
                 fill=INK,
-                width=text_width,
                 tags="conversation",
             )
 
@@ -364,7 +378,7 @@ class DialoguePanel(tk.Frame):
                 self.next.configure(text=self.next_label)
                 self.next.pack(side="right")
 
-            self.controls_y = bottom - 39 if needs_controls else bottom - 10
+            self.controls_y = bottom - 12 - (controls_h if needs_controls else 0)
             if needs_controls:
                 self.canvas.create_window(
                     left + 18,
@@ -372,7 +386,7 @@ class DialoguePanel(tk.Frame):
                     anchor="nw",
                     window=self.controls,
                     width=max(80, right - left - 36),
-                    height=31,
+                    height=controls_h,
                     tags="conversation",
                 )
 
@@ -392,7 +406,6 @@ class DialoguePanel(tk.Frame):
                     **win_kw,
                 )
             elif self.overlay_mode == "hub":
-                hub_w = min(430, max(335, int(w * 0.34)))
                 hub_h = min(h - 24, max(360, h - 28))
                 self.canvas.create_window(
                     w - 14,

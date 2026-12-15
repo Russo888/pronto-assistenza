@@ -28,7 +28,7 @@ Su macOS e Linux usa `python3`; se Tkinter non è presente, installa il componen
 
 L'interfaccia mette al centro l'immersione visiva dell'avventura grafica, mantenendo comandi e documenti ordinati e immediati:
 
-1. **Scenario quasi a tutto schermo con personaggi e fumetti.** Sia nel Laboratorio sia durante i cinque interventi, l'ambientazione illustrata occupa quasi l'intera finestra; i personaggi compaiono grandi in primo piano a sinistra e parlano in **fumetti** arrotondati con codina e ombra morbida.
+1. **Scena a schermo intero con personaggi e fumetti.** Il gioco si avvia a schermo intero. Lo sfondo riempie lo spazio fra le barre dei comandi e mantiene le proporzioni. Se i bordi restano fuori campo, **Ingrandisci scena** mostra l'illustrazione completa. I personaggi poggiano sul bordo inferiore e i pulsanti dei fumetti si adattano all'ingrandimento dello schermo.
 2. **Fascicolo d'indagine a comparsa (`📁 Fascicolo`).** Si apre in sovrimpressione sul lato destro (lasciando visibili scena e personaggio a sinistra) dalla barra superiore, dai pulsanti `Apri:` o dalle pillole rapide delle prove, e si richiude con `Torna alla decisione` o `Esc`. Email, ispezioni di URL, log in stile terminale scuro e testimonianze si sbloccano progressivamente evitando anticipazioni premature, insieme alla voce `💬 Rileggi chiamata`.
 3. **Dock compatto con cinque meccaniche decisionali.** Si posiziona in basso a destra accanto al personaggio, senza scorrimento e senza coprire il fumetto:
    - **Scelta ragionata** a 4 opzioni realistiche;
@@ -64,7 +64,7 @@ La campagna comprende **5 casi**, **18 passaggi decisionali**, **7 personaggi** 
 | Tab / Spazio | Naviga tra i controlli e attiva i pulsanti. |
 | Invio | Verifica il codice di recupero nel relativo campo. |
 | Rotella | Scorre i documenti lunghi, la trascrizione della chiamata e il taccuino. |
-| F11 | Attiva o disattiva lo schermo intero. |
+| F11 o pulsante in basso | Alterna schermo intero e modalità in finestra. |
 | Esc | Esce dallo schermo intero o torna al laboratorio. |
 | Ingrandisci scena | Mostra l'illustrazione completa ad alta risoluzione in una finestra dedicata. |
 
@@ -94,11 +94,17 @@ pronto-assistenza/
 ├── tests/                  # Test automatici della logica e dell'interfaccia Tkinter
 ├── tools/                  # Script di preparazione varianti immagini (sviluppo)
 └── avvia.cmd               # Avvio rapido su Windows
-documentazione/
-└── Pronto_assistenza_Game_Design_Document.docx
+documentazione/             # Documenti di progettazione in italiano e inglese
 ```
 
-Il [manuale tecnico del gioco](pronto-assistenza/README.md) approfondisce le scelte didattiche, i riferimenti di sicurezza e i dettagli dei file. Il [Game Design Document](documentazione/Pronto_assistenza_Game_Design_Document.docx) documenta l'impianto progettuale originario da cui l'implementazione si è evoluta.
+Il [manuale tecnico del gioco](pronto-assistenza/README.md) approfondisce le scelte didattiche, i riferimenti di sicurezza e i dettagli dei file.
+
+## Documenti di progettazione
+
+- [Capitolo 3 · Progettazione](documentazione/Pronto_assistenza_Documento_Design_ita.docx)
+- [Chapter 3 · Design](documentazione/Pronto_assistenza_Game_Design_Document_EN.docx)
+- [Game Design Document · versione corretta](documentazione/Pronto_assistenza_Game_Design_Document_corretto.docx)
+- [Game Design Document · versione originale](documentazione/Pronto_assistenza_Game_Design_Document.docx)
 
 ## Verifiche e sviluppo
 
@@ -110,7 +116,7 @@ python -m unittest discover -s tests -v
 python -m py_compile main.py engine.py content.py scenes.py conversation.py case_ui.py
 ```
 
-I **20 test automatici** verificano campagna completa sui 5 casi e 18 passaggi, salvataggio/ripresa, migrazione di salvataggi iniziali precedenti, sblocco progressivo delle prove senza spoiler, blocco senza penalità degli input vuoti, feedback diagnostici mirati, percorso completo attraverso i widget grafici, adattamento alle risoluzioni supportate (`1000×690`, `1280×720`, `1420×960`), trasparenza dei 7 personaggi e ordinamento verticale della cronologia.
+I **21 test automatici** verificano i 5 casi e i 18 passaggi della campagna, i salvataggi, lo sblocco delle prove, il punteggio e i messaggi di aiuto. I test grafici controllano anche la posizione dei 7 personaggi, l'ordine degli eventi nella cronologia e la leggibilità dei pulsanti dei fumetti a diverse risoluzioni, con ingrandimenti dal 100% al 200%.
 
 Solo per rigenerare le varianti delle immagini dagli originali serve **Pillow**:
 
