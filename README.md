@@ -101,10 +101,10 @@ Il [manuale tecnico del gioco](pronto-assistenza/README.md) approfondisce le sce
 
 ## Documenti di progettazione
 
+- [Documento di pianificazione](documentazione/Pronto_assistenza_Documento_Pianificazione_ita.docx)
+- [Game Planning Document](documentazione/Pronto_assistenza_Planning_Document_en.docx)
 - [Capitolo 3 · Progettazione](documentazione/Pronto_assistenza_Documento_Design_ita.docx)
-- [Chapter 3 · Design](documentazione/Pronto_assistenza_Game_Design_Document_EN.docx)
-- [Game Design Document · versione corretta](documentazione/Pronto_assistenza_Game_Design_Document_corretto.docx)
-- [Game Design Document · versione originale](documentazione/Pronto_assistenza_Game_Design_Document.docx)
+- [Chapter 3 · Design](documentazione/Pronto_assistenza_Game_Design_en.docx)
 
 ## Verifiche e sviluppo
 
